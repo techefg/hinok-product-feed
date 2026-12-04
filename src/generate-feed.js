@@ -528,7 +528,7 @@ function buildGoogleFeedRows(products) {
         additionalImage,
         BRAND,
         'no',
-        googleCategory(product),
+        copy.googleProductCategory || googleCategory(product),
         googleProductType(product),
         isBundle ? 'yes' : 'no',
         googleFamily(product),

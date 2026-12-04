@@ -87,3 +87,20 @@ test('all configured copy fits the feed and stays on its intended product', () =
     assert.throws(() => buildGoogleFeedRows([product({ id, handle: 'wrong-product' })]), /product mismatch/);
   }
 });
+
+test('only the two care gift variants get the Bath & Body Gift Sets category override', () => {
+  for (const [id, kind] of [['68380768370820', 'Hand'], ['68380770828420', 'Body']]) {
+    const handle = 'the-' + kind.toLowerCase() + '-gift-set';
+    const input = product({ id, handle, title: 'The ' + kind + ' Gift Set', variant: 'Default Title' });
+    const rows = buildGoogleFeedRows([input]);
+    validateGoogleFeedRows(rows);
+    const item = record(rows[0]);
+    assert.equal(item.google_product_category, '475');
+    assert.equal(item.is_bundle, 'yes');
+    assert.match(googleText(item, 'title'), new RegExp(kind + ' Wash'));
+    assert.match(googleText(item, 'description'), /450 mL.*size S gift bag/);
+    assert.equal(record(buildMetaFeedRows([input])[0], META_HEADERS).description, input.description);
+    const other = product({ id: '999', handle, title: input.title });
+    assert.equal(record(buildGoogleFeedRows([other])[0]).google_product_category, '');
+  }
+});
