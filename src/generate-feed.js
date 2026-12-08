@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { applyUsShowerPrice } from './us-shower-price.js';
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -188,7 +189,7 @@ async function fetchAllProducts() {
     console.log(`  ↳ Resolved bundle components: "${product.title}"`);
   }
 
-  return products;
+  return applyUsShowerPrice(products);
 }
 
 // ── CSV helpers ─────────────────────────────────────────────────────────────
